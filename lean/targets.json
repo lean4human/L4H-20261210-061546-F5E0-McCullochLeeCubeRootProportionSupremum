@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061546-F5E0-McCullochLeeCubeRootProportionSupremum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite nonsolvable group $G$, let $\\rho_3(G)$ be the proportion of elements whose order divides $3$. If $\\epsilon_3$ is the supremum of $\\rho_3(G)$ over all finite nonsolvable groups, is $\\epsilon_3=\\frac{7}{20}$?",
+          "title": "McCulloch–Lee Question 6.1(1) on cube roots of the identity in nonsolvable groups",
+          "value": "The exact supremum would give the sharp proportion of cube roots of the identity above which a finite group must be solvable."
+        },
+        "zh": {
+          "statement": "对有限不可解群 $G$，用 $\\rho_3(G)$ 表示元素的阶整除 $3$ 的比例。令 $\\epsilon_3$ 为 $\\rho_3(G)$ 在所有有限不可解群上的上确界。是否有 $\\epsilon_3=\\frac{7}{20}$？",
+          "title": "有限不可解群中单位元立方根的比例上确界（McCulloch 与 Lee 的问题 6.1(1)）",
+          "value": "确定这个上确界，就能给出单位元立方根比例的最佳阈值。有限群的比例一旦超过该阈值，就必定可解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan McCulloch",
+          "Lee Tae Young"
+        ],
+        "locator": "§6, Question 6.1(1), printed p. 29 (PDF p. 29).",
+        "path": "README.md",
+        "prior_credit": "McCulloch and Lee give the lower-bound example $A_5$ in Table 4. The identity and the $20$ three-cycles give $\\rho_3(A_5)=\\frac{21}{60}=\\frac{7}{20}$. Theorem 4.4(4) gives the upper bound $\\epsilon_3\\le\\frac12$. The cited version leaves the exact supremum as Question 6.1(1).",
+        "revision": "25f6b8b55fd12484a2e53c7d81b7a8c26cdfd572",
+        "sha256": "6b612d57e6fa0f13b3433a02cf53be44867087ddd90c9ce7b75a574efcca92b4"
+      },
+      "state": "preparing",
+      "target_digest": "af3ec19c27199aa41441dd2b37e8ed4426f0dd0e695625f9cfc3e554112aebf3"
+    }
+  }
 }
