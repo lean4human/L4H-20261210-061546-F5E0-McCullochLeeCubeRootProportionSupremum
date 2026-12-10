@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group and all other finite solvable groups are excluded. Infinite groups are also excluded, and every admissible group has an identity element.",
+      "clause": "finite-nonsolvable-domain",
+      "conclusion": "Each admissible group contributes its ratio to the set inside IsLUB, which imposes the outer bound on the ratios of all admissible groups.",
+      "definitions": "The bound variable groupG supplies the group operations and identity. The target uses Finite and Group.IsSolvable for the two properties of that group.",
+      "dependencies": "The domain is implemented using Mathlib's Group, Finite, and Group.IsSolvable. Corollary 2.7 is a paper reduction and supplies no additional hypothesis to this target.",
+      "hypotheses": "Membership requires both Finite G and the negation of Group.IsSolvable G. The frozen question ranges over this full class and imposes neither a monolith nor a quotient restriction.",
+      "nonvacuity": "Table 4 lists the nonsolvable finite alternating group on five letters for order parameter three. Its underlying type supplies a witness for the domain.",
+      "quantifiers": "The ratio set ranges over carrier types and group structures. Every finite nonsolvable group has an isomorphic copy on a finite type in Lean's lowest universe, which preserves the relevant cardinalities and solvability.",
+      "scope_and_credit": "Definition 2.1 of McCulloch and Lee specifies all finite nonsolvable groups for the supremum. The monolithic condition belongs to their separate Question 6.1(5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity satisfies the power equation and contributes one to the numerator. Every element of order exactly three contributes as well.",
+      "clause": "cube-root-predicate",
+      "conclusion": "The subtype predicate selects exactly the elements of order one or three, giving the dividing-order population specified for rho three.",
+      "definitions": "An element's order divides the positive integer three if and only if its third power is the identity. The subtype expresses this criterion via a natural-number power.",
+      "dependencies": "Natural powers and the group identity come from Mathlib. The equivalence with the divisibility of element order is the standard order-of-an-element criterion.",
+      "hypotheses": "The ambient group structure provides the power and identity. Finiteness and nonsolvability constrain the ambient group, with no additional condition on individual roots.",
+      "nonvacuity": "The subtype contains the identity for every admissible group. The alternating group on five letters also has twenty elements of order three.",
+      "quantifiers": "For each admissible group, the subtype ranges over every element g of that group and contains precisely the elements whose third power equals its identity.",
+      "scope_and_credit": "The paper's Definition 2.1 explicitly distinguishes the dividing-order population from the exact-order population. Proposition 2.5(2) relates their suprema across the full class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator is at least one and is at most the whole group cardinality. Thus each realized ratio is positive and at most one.",
+      "clause": "cardinality-ratio",
+      "conclusion": "The set of reals used in IsLUB consists exactly of the proportions obtained by applying Definition 2.1 to the whole of each admissible group at order parameter three.",
+      "definitions": "The numerator counts the root subtype and the denominator counts the whole group. Both natural cardinalities are coerced to real numbers before division.",
+      "dependencies": "Mathlib's Nat.card counts the whole finite type and its root subtype. Coercion to the reals gives the numerical quotient prescribed by the frozen formula.",
+      "hypotheses": "The ambient group is finite, so both cardinalities are finite. Its identity gives a positive whole-group cardinality, so division has a nonzero denominator.",
+      "nonvacuity": "In the alternating group on five letters there are twenty three-cycles and the identity among sixty elements. The resulting ratio is seven twentieths.",
+      "quantifiers": "For every admissible group the equality assigns a unique real ratio. A real number belongs to the set when some such group realizes it.",
+      "scope_and_credit": "The ratio specializes Definition 2.1 from a subset to the whole group as required in the definition of the supremum. Table 4 credits McCulloch and Lee's lower-bound example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper-bound condition permits equality. Attainment is not required by IsLUB, although the specified number is attained by the paper's alternating-group example.",
+      "clause": "least-upper-bound-value",
+      "conclusion": "The affirmative proposition is that seven twentieths is the least upper bound. Its negation would answer McCulloch and Lee's yes-or-no question in the negative.",
+      "definitions": "Mathlib's IsLUB expresses the upper-bound and leastness conditions on the real ratio set. This is equivalent to equality of the real supremum with the specified fraction.",
+      "dependencies": "The target uses Mathlib's IsLUB over the reals and has no project-specific theorem dependency. The paper's upper bound of one half is contextual evidence.",
+      "hypotheses": "The set consists of the finite nonsolvable groups' dividing-order proportions for exponent three. It is nonempty and bounded, and the specified fraction is a real number.",
+      "nonvacuity": "The alternating-group example ensures a nonempty ratio set and forces any upper bound to be at least seven twentieths. Every ratio is at most one, which bounds the set.",
+      "quantifiers": "Every realized ratio must be at most seven twentieths, and every real upper bound for the set must be at least seven twentieths.",
+      "scope_and_credit": "Question 6.1(1) is posed by Ryan McCulloch and Lee Tae Young in arXiv version 2. Their Theorem 4.4(4) and Table 4 delimit the interval and leave exact equality as the question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "278e2d1c3b2478a4ae72d6fdf444bbac19237a9b10732c5ae69fb6984d91e27a",
+  "repository": "lean4human/L4H-20261210-061546-F5E0-McCullochLeeCubeRootProportionSupremum",
+  "reviewer_operation": "site-review-34olFAe5BCSBJSycUnos0lqhsdWliua8lwRmx70T6zU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 2.1 supplies the dividing-order predicate, normalization by the whole group, and the supremum over all finite nonsolvable groups. The frozen README states the equivalent cube equation and expressly includes the identity. Question 6.1(1) then asks for the value seven twentieths, encoded by IsLUB of the whole real ratio set. Together these clauses account for the complete affirmative proposition. Table 4 provides a lower-bound witness and Theorem 4.4(4) provides the upper bound of one half. The other items of Question 6.1 concern different statements.",
+  "source_digest": "6b612d57e6fa0f13b3433a02cf53be44867087ddd90c9ce7b75a574efcca92b4",
+  "target_id": "proposition"
+}

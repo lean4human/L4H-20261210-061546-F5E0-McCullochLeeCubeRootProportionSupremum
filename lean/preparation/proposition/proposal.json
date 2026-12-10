@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite nonsolvable group $G$",
+      "id": "finite-nonsolvable-domain",
+      "lean_fragment": "∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proportion includes the identity. An element $g\\in G$ has order dividing $3$ exactly when $g^3=1$",
+      "id": "cube-root-predicate",
+      "lean_fragment": "{g : G // g ^ (3 : ℕ) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_3(G)=\\frac{\\bigl|\\{g\\in G\\colon g^3=1\\}\\bigr|}{|G|}.",
+      "id": "cardinality-ratio",
+      "lean_fragment": "r = (Nat.card {g : G // g ^ (3 : ℕ) = 1} : ℝ) / (Nat.card G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\epsilon_3$ is the supremum of $\\rho_3(G)$ over all finite nonsolvable groups, is $\\epsilon_3=\\frac{7}{20}$?",
+      "id": "least-upper-bound-value",
+      "lean_fragment": "IsLUB\n    {r : ℝ | ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        r = (Nat.card {g : G // g ^ (3 : ℕ) = 1} : ℝ) / (Nat.card G : ℝ)}\n    (7 / 20 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-25f6b8b55fd12484a2e53c7d81b7a8c26cdfd572",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states that seven twentieths is the least upper bound of the proportions across all finite nonsolvable groups.",
+      "credit": "Ryan McCulloch and Lee Tae Young pose Question 6.1(1). Their Table 4 records the alternating-group lower bound and Theorem 4.4(4) gives the upper bound of one half.",
+      "motivation": "The exact supremum gives the sharp threshold above which the proportion of cube roots of the identity forces a finite group to be solvable.",
+      "statement": "For a finite nonsolvable group $G$, let $\\rho_3(G)$ be the proportion of elements whose order divides $3$. If $\\epsilon_3$ is the supremum of $\\rho_3(G)$ over all finite nonsolvable groups, is $\\epsilon_3=\\frac{7}{20}$?",
+      "title": "McCulloch–Lee Question 6.1(1) on cube roots of the identity in nonsolvable groups"
+    },
+    "zh": {
+      "contribution": "Lean 目标把所有有限不可解群中的单位元立方根比例组成实数集合，并断言二十分之七是其最小上界。",
+      "credit": "问题 6.1(1) 由 Ryan McCulloch 和 Lee Tae Young 提出。两位作者在表 4 给出交错群的下界例子，并在定理 4.4(4) 证明二分之一为上界。",
+      "motivation": "这个上确界给出最佳阈值。有限群中单位元立方根的比例一旦超过该阈值，该群就必定可解。",
+      "statement": "对有限不可解群 $G$，用 $\\rho_3(G)$ 表示元素的阶整除 $3$ 的比例。令 $\\epsilon_3$ 为 $\\rho_3(G)$ 在所有有限不可解群上的上确界。是否有 $\\epsilon_3=\\frac{7}{20}$？",
+      "title": "有限不可解群中单位元立方根的比例上确界（McCulloch 与 Lee 的问题 6.1(1)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061546-F5E0-McCullochLeeCubeRootProportionSupremum",
+  "review_scope": {
+    "boundary_cases": "The identity is counted, all denominators are positive, and the upper-bound inequalities allow equality. Leastness includes comparison with every real upper bound.",
+    "correspondence": {
+      "conclusion": "The proposition asserts a least upper bound of seven twentieths for the set of real ratios.",
+      "correspondence": "The existential identifies the ratios realized by admissible groups. IsLUB expresses exactly the supremum equality asked by the authors.",
+      "definitions": "The power equation selects the elements whose order divides three, and the ratio divides the cardinality of that subtype by the cardinality of the whole group.",
+      "hypotheses": "The ratio ranges over every finite nonsolvable group, using its given group structure. The identity contributes to the numerator.",
+      "reviewer": "site-review-34olFAe5BCSBJSycUnos0lqhsdWliua8lwRmx70T6zU",
+      "scope": "The source asks about the fixed order parameter three. The general calculation in Question 2.4(1) and the monolithic-family questions in 6.1(5) are distinct tasks.",
+      "source_statement": "Question 6.1(1) on page 29 asks whether the supremum at order parameter three equals seven twentieths. Definition 2.1 on page 3 specifies the population and the ambient class."
+    },
+    "dependencies": "Target.lean imports Mathlib. Proposition 2.5(2), Corollary 2.7, Theorem 4.4(4), and Table 4 explain the literary and mathematical context of the source.",
+    "domains": "The carrier and group structure are quantified, Finite and nonsolvability specify the admissible class, and the proportions and their proposed bound are real.",
+    "nonvacuity": "The alternating group on five letters realizes seven twentieths, and one bounds all realized proportions from above.",
+    "preparer": "site-publication-25f6b8b55fd12484a2e53c7d81b7a8c26cdfd572",
+    "reviewer": "site-review-34olFAe5BCSBJSycUnos0lqhsdWliua8lwRmx70T6zU",
+    "source_sha256": "6b612d57e6fa0f13b3433a02cf53be44867087ddd90c9ce7b75a574efcca92b4",
+    "target_digest": "af3ec19c27199aa41441dd2b37e8ed4426f0dd0e695625f9cfc3e554112aebf3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan McCulloch",
+      "Lee Tae Young"
+    ],
+    "locator": "§6, Question 6.1(1), printed p. 29 (PDF p. 29).",
+    "path": "README.md",
+    "prior_credit": "McCulloch and Lee give the lower-bound example $A_5$ in Table 4. The identity and the $20$ three-cycles give $\\rho_3(A_5)=\\frac{21}{60}=\\frac{7}{20}$. Theorem 4.4(4) gives the upper bound $\\epsilon_3\\le\\frac12$. The cited version leaves the exact supremum as Question 6.1(1).",
+    "revision": "25f6b8b55fd12484a2e53c7d81b7a8c26cdfd572",
+    "sha256": "6b612d57e6fa0f13b3433a02cf53be44867087ddd90c9ce7b75a574efcca92b4"
+  },
+  "source_digest": "6b612d57e6fa0f13b3433a02cf53be44867087ddd90c9ce7b75a574efcca92b4",
+  "sources": {
+    "README.md": {
+      "sha256": "6b612d57e6fa0f13b3433a02cf53be44867087ddd90c9ce7b75a574efcca92b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least upper bound of the cube-root proportions in finite nonsolvable groups. -/\ndef wishpool_target_prop : Prop :=\n  IsLUB\n    {r : ℝ | ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        r = (Nat.card {g : G // g ^ (3 : ℕ) = 1} : ℝ) / (Nat.card G : ℝ)}\n    (7 / 20 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "af3ec19c27199aa41441dd2b37e8ed4426f0dd0e695625f9cfc3e554112aebf3"
+  },
+  "target_id": "proposition"
+}
