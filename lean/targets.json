@@ -24,6 +24,30 @@
           "value": "确定这个上确界，就能给出单位元立方根比例的最佳阈值。有限群的比例一旦超过该阈值，就必定可解。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity is counted, all denominators are positive, and the upper-bound inequalities allow equality. Leastness includes comparison with every real upper bound.",
+        "correspondence": {
+          "conclusion": "The proposition asserts a least upper bound of seven twentieths for the set of real ratios.",
+          "correspondence": "The existential identifies the ratios realized by admissible groups. IsLUB expresses exactly the supremum equality asked by the authors.",
+          "definitions": "The power equation selects the elements whose order divides three, and the ratio divides the cardinality of that subtype by the cardinality of the whole group.",
+          "hypotheses": "The ratio ranges over every finite nonsolvable group, using its given group structure. The identity contributes to the numerator.",
+          "reviewer": "site-review-34olFAe5BCSBJSycUnos0lqhsdWliua8lwRmx70T6zU",
+          "scope": "The source asks about the fixed order parameter three. The general calculation in Question 2.4(1) and the monolithic-family questions in 6.1(5) are distinct tasks.",
+          "source_statement": "Question 6.1(1) on page 29 asks whether the supremum at order parameter three equals seven twentieths. Definition 2.1 on page 3 specifies the population and the ambient class."
+        },
+        "dependencies": "Target.lean imports Mathlib. Proposition 2.5(2), Corollary 2.7, Theorem 4.4(4), and Table 4 explain the literary and mathematical context of the source.",
+        "domains": "The carrier and group structure are quantified, Finite and nonsolvability specify the admissible class, and the proportions and their proposed bound are real.",
+        "evidence": {
+          "audit_sha256": "3c913fc49a26424615c51afdc18d21b19b55046c41afb16aa1a64ee29943693c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "278e2d1c3b2478a4ae72d6fdf444bbac19237a9b10732c5ae69fb6984d91e27a"
+        },
+        "nonvacuity": "The alternating group on five letters realizes seven twentieths, and one bounds all realized proportions from above.",
+        "preparer": "site-publication-25f6b8b55fd12484a2e53c7d81b7a8c26cdfd572",
+        "reviewer": "site-review-34olFAe5BCSBJSycUnos0lqhsdWliua8lwRmx70T6zU",
+        "source_sha256": "6b612d57e6fa0f13b3433a02cf53be44867087ddd90c9ce7b75a574efcca92b4",
+        "target_digest": "af3ec19c27199aa41441dd2b37e8ed4426f0dd0e695625f9cfc3e554112aebf3"
+      },
       "source": {
         "authors": [
           "Ryan McCulloch",
@@ -35,7 +59,7 @@
         "revision": "25f6b8b55fd12484a2e53c7d81b7a8c26cdfd572",
         "sha256": "6b612d57e6fa0f13b3433a02cf53be44867087ddd90c9ce7b75a574efcca92b4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "af3ec19c27199aa41441dd2b37e8ed4426f0dd0e695625f9cfc3e554112aebf3"
     }
   }
